@@ -1,6 +1,6 @@
 # 再実行と切り分け
 
-**接続先を変える。** 18080 が使用中なら、コンテナの起動時にホスト側ポートを変更し、UC_URL に API の基点を指定します。掲載画面の採取には空の専用インスタンスを使い、ホスト側を 18082 にしました。
+**接続先を変える。** 18080 が使用中なら、コンテナの起動時にホスト側ポートを変更し、UC_URL に API の基点を指定します。掲載画面は既定の 18080 を使い、別の検証インスタンスは異なるポートで起動しました。
 
 ```bash
 export UC_URL=http://127.0.0.1:18082/api/2.1/unity-catalog
@@ -19,7 +19,7 @@ BOOK_CATALOG=bookshop_second BOOK_STORE="$PWD/.lab-second" \
 
 ## 原典と検証環境
 
-Unity Catalog OSS 0.7.0 の公式入門を基に、操作を REST と Delta クライアントに展開しました。書店の六件は learn-spark の data/orders.csv から引き継いでいます。刊行版は WSL 上で全30章の本文・章末演習を順に実行し、端末に表示された結果を章ごとに撮影しました。
+Unity Catalog OSS 0.7.0 の公式入門を基に、操作を REST と Delta クライアントに展開しました。書店の六件は learn-spark の data/orders.csv から引き継いでいます。刊行版は WSL 上で全30章の五段階を掲載順に実行し、操作前・本文・章末演習の端末を撮影しました。
 
 - [Unity Catalog 公式入門](https://docs.unitycatalog.io/tutorials/getting-started)
 - [Unity Catalog OSS ソース](https://github.com/unitycatalog/unitycatalog/tree/v0.7.0)

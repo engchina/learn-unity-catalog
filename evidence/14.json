@@ -1,4 +1,7 @@
 {
+  "操作前": "予定 ['baseline', 'orders', 'returns']\n対象スキーマ bookshop.sales",
   "本文": "[('baseline', 'DELTA'), ('orders', 'DELTA')]",
-  "章末演習": "['returns']"
+  "操作後": "続きのページ False\n登録件数 2 名前 ['baseline', 'orders']",
+  "章末演習": "['returns']",
+  "もう一歩": "予定外 [] 未登録 ['returns']"
 }

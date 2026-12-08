@@ -1,4 +1,7 @@
 {
+  "操作前": "bookshop.review.orders EXTERNAL file:///tmp/uc-second/learn-unity-catalog/.lab/review-orders\n削除前の検証表 6 件",
   "本文": "登録解除 bookshop.review.orders",
-  "章末演習": "保存先に残った件数 6"
+  "操作後": "検証側の登録 []\n売上側の登録 orders",
+  "章末演習": "保存先に残った件数 6",
+  "もう一歩": "残った番号 [101, 102, 103, 104, 105, 106]"
 }

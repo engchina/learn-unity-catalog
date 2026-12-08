@@ -1,4 +1,7 @@
 {
+  "操作前": "登録済み ['id', 'day', 'shop', 'book', 'qty', 'price']",
   "本文": "['branch_code']",
-  "章末演習": "追加 ['branch_code'] 欠落 ['price']"
+  "操作後": "候補だけ ['branch_code']\n登録だけ []",
+  "章末演習": "追加 ['branch_code'] 欠落 ['price']",
+  "もう一歩": "列名一致 True qty の型 string"
 }

@@ -1,4 +1,7 @@
 {
+  "操作前": "bookshop []",
   "本文": "bookshop sales",
-  "章末演習": "bookshop.sales"
+  "操作後": "bookshop sales\n取得に使った名前 bookshop.sales",
+  "章末演習": "bookshop.sales",
+  "もう一歩": "登録表の数 0"
 }

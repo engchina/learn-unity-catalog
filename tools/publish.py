@@ -1,6 +1,7 @@
 """B5 判の原稿を組み、画像と版面を確かめて PDF に出力する。"""
 import html
 import os
+import re
 from pathlib import Path
 import markdown
 from playwright.sync_api import sync_playwright
@@ -13,7 +14,7 @@ parts = ["初級編", "中級編", "上級編"]
 subtitles = ["名前を付けて注文を読む", "登録を運用し、売上を照合する", "変更を検証し、締めを再現する"]
 sheets = ['<section class="sheet cover"><div class="kicker">データ基盤実習叢書　／　書店の注文台帳</div>'
           '<h1>書店の注文で学ぶ<br>Unity Catalog</h1><p>六件の明細から、翌朝の締め報告まで</p>'
-          '<div class="imprint">Unity Catalog OSS 0.7.0　／　WSL 実機検証版<br>初級・中級・上級　全30章</div></section>']
+          '<div class="imprint">Unity Catalog OSS 0.7.0　／　改訂版　／　WSL 実機検証<br>初級・中級・上級　全30章</div></section>']
 
 def render(source):
     return markdown.markdown(source, extensions=["fenced_code", "tables"])
@@ -24,24 +25,36 @@ def sheet(content, label, anchor="", style=""):
                   f'<main>{content}</main><footer><span>書店の注文で学ぶ Unity Catalog</span>'
                   f'<b>{page}</b></footer></section>')
 
+def print_markdown(source):
+    source = source.replace("../evidence/", (root / "evidence").as_uri() + "/")
+    # The downloadable book can be read away from the repository.
+    source = re.sub(r"^\[この章の実行記録\].*$", "", source, flags=re.M)
+    return render(source)
+
 for filename in ("start", "reading"):
-    sheet(render((book / f"{filename}.md").read_text()), "はじめに　／　実習の手引き")
+    for section in (book / f"{filename}.md").read_text().split("<!-- page -->"):
+        sheet(print_markdown(section), "はじめに　／　実習の手引き")
+
 titles = [p.read_text().splitlines()[0].split("　", 1)[1] for p in files]
+chapters = [p.read_text().split("\n", 1)[1].split("<!-- page -->") for p in files]
+first_page = len(sheets) + len(parts) + 1
+starts = []
+for sections in chapters:
+    starts.append(first_page)
+    first_page += len(sections)
 for idx, part in enumerate(parts):
     content = f'<div class="part">目次　／　第{idx+1}部</div><h1>{part}</h1><p>{subtitles[idx]}</p>'
     for pos in range(idx * 10, idx * 10 + 10):
         content += (f'<a href="#ch{pos+1}"><b>{pos+1:02}</b>{html.escape(titles[pos])}'
-                    f'<small>{7+pos}</small></a>')
+                    f'<small>{starts[pos]}</small></a>')
     sheet(content, "目次", style="toc")
-for i, path in enumerate(files):
-    n = i + 1
-    body = path.read_text().split("\n", 1)[1].split("## 実行画面")[0].strip()
-    pic = (root / "evidence" / f"{n:02}.png").as_uri()
-    label = f'第{n}章　／　{parts[i//10]}'
-    content = (f'<div class="part">第{n:02}章</div><h1>{html.escape(titles[i])}</h1>' + render(body)
-               + f'<figure><img src="{pic}" alt="端末の実行結果"><figcaption>図 {n}　'
-                 'WSL の実行画面。上段が本文、下段が章末演習の結果。</figcaption></figure>')
-    sheet(content, f'{parts[i//10]}　／　{subtitles[i//10]}', f'ch{n}')
+for n, sections in enumerate(chapters, 1):
+    title = html.escape(titles[n-1])
+    for index, section in enumerate(sections):
+        content = print_markdown(section)
+        if index == 0:
+            content = f'<div class="part">第{n:02}章</div><h1>{title}</h1>' + content
+        sheet(content, f'{parts[(n-1)//10]}　／　第{n}章　{title}', f'ch{n}' if index == 0 else f'ch{n}-{index+1}')
 sheet(render((book / "operations.md").read_text()), "巻末　／　再実行と参考資料")
 proof = root / ".book-build" / "proof.html"
 proof.parent.mkdir(exist_ok=True)

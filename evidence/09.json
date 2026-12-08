@@ -1,4 +1,7 @@
 {
+  "操作前": "5 price LONG",
   "本文": "[('id', 'LONG'), ('day', 'STRING'), ('shop', 'STRING'), ('book', 'STRING'), ('qty', 'LONG'), ('price', 'LONG')]",
-  "章末演習": "['id', 'day', 'shop', 'book', 'qty', 'price']"
+  "操作後": "登録 LONG 実データ int64",
+  "章末演習": "['id', 'day', 'shop', 'book', 'qty', 'price']",
+  "もう一歩": "id LONG int64\nqty LONG int64\nprice LONG int64"
 }

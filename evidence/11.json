@@ -1,4 +1,7 @@
 {
+  "操作前": "注文表 file:///tmp/uc-second/learn-unity-catalog/.lab/orders\n基準表の候補 file:///tmp/uc-second/learn-unity-catalog/.lab/baseline",
   "本文": "開店時の検算用明細",
-  "章末演習": "JPY learn-spark"
+  "操作後": "表の説明 開店時の検算用明細\n[('currency', 'JPY'), ('source', 'learn-spark')]",
+  "章末演習": "JPY learn-spark",
+  "もう一歩": "保存先は別 True\n初回売上 11300 11300"
 }

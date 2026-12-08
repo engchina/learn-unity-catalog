@@ -8,4 +8,4 @@ python -m playwright install chromium
 python tools/publish.py
 ```
 
-B5 判の PDF が book/unity-catalog-ja.pdf に作成されます。製本時に画像の読み込みと本文領域の境界を検査します。端末画面は tools/run.py --step を対話端末で実行した際のキャプチャーです。
+B5 判の PDF が book/unity-catalog-ja.pdf に作成されます。製本時に画像の読み込みと本文領域の境界を検査します。各章の図は python tools/run.py --step を実行し、該当のコードを Enter で実行してから次へ進むまでの端末を撮影したものです。

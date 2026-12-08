@@ -14,7 +14,7 @@ from urllib.error import HTTPError
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--through", type=int, default=30, choices=range(1, 31))
-parser.add_argument("--step", action="store_true", help="各章の実行結果で一時停止する")
+parser.add_argument("--step", action="store_true", help="コードを確認してから一段ずつ実行する")
 args = parser.parse_args()
 try:
     api("GET", "catalogs/" + CAT)
@@ -31,19 +31,23 @@ out = root / "evidence"
 out.mkdir(exist_ok=True)
 for path in sorted((root / "chapters").glob("*.md"))[:args.through]:
     blocks = re.findall(r"^```python\n(.*?)^```", path.read_text(), re.M | re.S)
-    assert len(blocks) == 2, path
+    labels = ("操作前", "本文", "操作後", "章末演習", "もう一歩")
+    assert len(blocks) == len(labels), path
+    title = path.read_text().splitlines()[0][2:]
     result = {}
-    for tag, code in zip(("本文", "章末演習"), blocks):
+    print(title)
+    for label, code in zip(labels, blocks):
+        if args.step:
+            print("\033[2J\033[H", end="")
+            print(f"{title}　／　{label}\n")
+            print(code.rstrip())
+            input("\nEnter で実行")
         stream = io.StringIO()
         with contextlib.redirect_stdout(stream):
             exec(compile(code, str(path), "exec"), env)
-        result[tag] = stream.getvalue().strip()
+        result[label] = stream.getvalue().strip()
+        print(f"【{label}の結果】")
+        print(result[label], flush=True)
+        if args.step:
+            input("Enter で次へ")
     (out / (path.stem + ".json")).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    if args.step:
-        print("\033[2J\033[H", end="")
-    print(path.read_text().splitlines()[0][2:])
-    for label, value in result.items():
-        print(f"【{label}】")
-        print(value, flush=True)
-    if args.step:
-        input("確認したら Enter")

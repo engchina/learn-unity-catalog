@@ -1,4 +1,7 @@
 {
+  "操作前": "売上スキーマのボリューム []\n予定するディレクトリ /tmp/uc-second/learn-unity-catalog/.lab/reports",
   "本文": "reports EXTERNAL",
-  "章末演習": "reports"
+  "操作後": "登録後 ['reports']\n中のファイル []",
+  "章末演習": "reports",
+  "もう一歩": "表 ['baseline', 'orders'] ボリューム reports"
 }

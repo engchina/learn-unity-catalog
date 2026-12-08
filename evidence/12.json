@@ -1,4 +1,7 @@
 {
+  "操作前": "bookshop.sales.baseline c08b25b9-0a59-40c1-9438-51032a028ca8\n元の要求 baseline EXTERNAL",
   "本文": "400 TABLE_ALREADY_EXISTS",
-  "章末演習": "baseline 登録内容を確認"
+  "操作後": "サーバーが返した理由 TABLE_ALREADY_EXISTS",
+  "章末演習": "baseline 登録内容を確認",
+  "もう一歩": "同名 True\n所在一致 False"
 }

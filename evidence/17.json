@@ -1,4 +1,7 @@
 {
+  "操作前": "方式 file ホスト ''\nパス /tmp/uc-second/learn-unity-catalog/.lab/reports",
   "本文": "opening.json",
-  "章末演習": "7800 円"
+  "操作後": "納品先 reports / opening.json\n{\n  \"Kanda\": 7800,\n  \"Ueno\": 3500\n}",
+  "章末演習": "7800 円",
+  "もう一歩": "納品額 11300 基準表 11300"
 }

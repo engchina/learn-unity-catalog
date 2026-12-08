@@ -1,4 +1,7 @@
 {
+  "操作前": "http://127.0.0.1:18080/api/2.1/unity-catalog\ndict list",
   "本文": "['unity']",
-  "章末演習": "unity"
+  "操作後": "unity Main catalog",
+  "章末演習": "unity",
+  "もう一歩": "一覧と詳細の ID が一致 True"
 }
