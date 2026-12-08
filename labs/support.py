@@ -4,10 +4,11 @@ import json
 import os
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 import pyarrow as pa
+import pyarrow.fs as fs
 from deltalake import DeltaTable, write_deltalake
 
 URL = os.getenv("UC_URL", "http://127.0.0.1:18080/api/2.1/unity-catalog")
@@ -56,8 +57,17 @@ def definition(name, path):
 def location(name=NAME):
     return api("GET", "tables/" + name)["storage_location"]
 
+def read_snapshot(table):
+    """WSL のローカルファイルを Arrow 標準のファイルシステムで読む。"""
+    uri = urlsplit(table.table_uri)
+    if uri.scheme not in ("", "file") or uri.netloc:
+        raise ValueError("この実習ではローカルの file URI を指定してください。")
+    path = unquote(uri.path) if uri.scheme else table.table_uri
+    local = fs.SubTreeFileSystem(path, fs.LocalFileSystem())
+    return table.to_pyarrow_dataset(filesystem=local).to_table(use_threads=False)
+
 def order_rows(name=NAME, version=None):
-    return DeltaTable(location(name), version=version).to_pyarrow_table().to_pylist()
+    return read_snapshot(DeltaTable(location(name), version=version)).to_pylist()
 
 def sales(rows):
     return sum(r["qty"] * r["price"] for r in rows)
