@@ -1,0 +1,31 @@
+@page { size:182mm 257mm; margin:0 }
+* {box-sizing:border-box}
+body {margin:0;color:#222e30;font:10pt/1.65 "Noto Serif CJK JP",serif;font-feature-settings:"palt"}
+.sheet {position:relative;width:182mm;height:257mm;padding:14mm 15mm 15mm;background:#fff;break-after:page}
+.sheet:last-child {break-after:auto}
+main {display:flow-root}
+header,footer,.part,h2,h3,figcaption,.toc a {font-family:"Noto Sans CJK JP",sans-serif}
+header,footer {font-size:8pt;color:#365954;letter-spacing:.06em}
+header {padding-bottom:2mm;border-bottom:.35mm solid #256158;margin-bottom:5mm}
+footer {position:absolute;left:15mm;right:15mm;bottom:7mm;border-top:.2mm solid #aac0ba;display:flex;justify-content:space-between;padding-top:1mm}
+h1 {font-size:21pt;line-height:1.35;color:#153f39;margin:0 0 4mm}
+h2 {font-size:13pt;line-height:1.45;color:#205e53;margin:4mm 0 1.5mm}
+h3 {font-size:9pt;color:#38645a;margin:2mm 0 1mm}
+p {margin:2mm 0}
+pre {background:#eef4f1;border-left:2px solid #3b7563;padding:2mm 3mm;white-space:pre-wrap;overflow-wrap:anywhere;font:8.5pt/1.42 "DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace;margin:2mm 0}
+code {font-family:inherit}
+.part {font-size:9pt;color:#9b5331;margin:0 0 2mm}
+table {border-collapse:collapse;width:100%;font-size:9pt}
+th,td {text-align:left;border-bottom:.2mm solid #cbd9d5;padding:.6mm 1mm}
+th {background:#eef4f1}
+figure {margin:3mm 0 0}
+figure img {width:100%;display:block}
+figcaption {color:#48645b;font-size:7.5pt;margin-top:1mm}
+a {color:#275749}
+.toc a {display:flex;text-decoration:none;border-bottom:.2mm solid #d5dfda;padding:2.3mm 0;align-items:baseline}
+.toc b {color:#955935;min-width:11mm}.toc small {margin-left:auto}
+.cover {background:#163e39;color:white;padding:26mm 18mm}
+.cover h1 {color:#fff;font-size:31pt;margin:34mm 0 9mm;line-height:1.55}
+.cover .kicker {font:10pt "Noto Sans CJK JP";letter-spacing:.16em;color:#cbe6d8}
+.cover p {color:#d7e9df;font-size:13pt}
+.cover .imprint {position:absolute;bottom:28mm;left:18mm;right:18mm;border-top:1px solid #70968c;padding-top:7mm;font-size:10pt}

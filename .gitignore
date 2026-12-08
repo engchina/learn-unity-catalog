@@ -1,0 +1,6 @@
+.venv/
+.lab/
+__pycache__/
+
+.lab-*/
+.book-build/
