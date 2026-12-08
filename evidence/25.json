@@ -1,5 +1,5 @@
 {
-  "操作前": "売上側 bookshop.sales.orders file:///tmp/uc-second/learn-unity-catalog/.lab/orders\n検証側の候補 bookshop.review.orders file:///tmp/uc-second/learn-unity-catalog/.lab/review-orders",
+  "操作前": "売上側 bookshop.sales.orders file:///tmp/uc3-proof/work/.lab/orders\n検証側の候補 bookshop.review.orders file:///tmp/uc3-proof/work/.lab/review-orders",
   "本文": "bookshop.review.orders",
   "操作後": "sales orders orders\nreview orders review-orders",
   "章末演習": "検証 6 件、売上 7 件",

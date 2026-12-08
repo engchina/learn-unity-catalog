@@ -1,5 +1,5 @@
 {
-  "操作前": "対象 bookshop.sales 説明 None\nスキーマ ID 1566ca92-c5fc-4446-b726-4ba70d2f7eb9",
+  "操作前": "対象 bookshop.sales 説明 None\nスキーマ ID dd9c4efc-793e-4f37-8a6f-729dae682f2c",
   "本文": "店舗別の売上明細と検算用の基準表",
   "操作後": "説明の変更 True\nID の継続 True",
   "章末演習": "注文表 6 件",

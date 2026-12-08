@@ -1,7 +1,7 @@
 {
-  "操作前": "bookshop sales orders\nfile:///tmp/uc-second/learn-unity-catalog/.lab/orders 6 列",
+  "操作前": "bookshop sales orders\nfile:///tmp/uc3-proof/work/.lab/orders 6 列",
   "本文": "orders EXTERNAL DELTA",
-  "操作後": "登録名 bookshop.sales.orders\n所在は登録票と同じか True",
+  "操作後": "登録名 bookshop.sales.orders\n保存先は登録内容と同じか True",
   "章末演習": "orders",
   "もう一歩": "登録後の版 0"
 }

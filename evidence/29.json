@@ -1,5 +1,5 @@
 {
-  "操作前": "保存する締め版 1 明細 7\n保存先の既存ファイル ['opening.json']",
+  "操作前": "保存する締め時点の版 1 明細 7\n保存先の既存ファイル ['opening.json']",
   "本文": "closing.json 12900",
   "操作後": "['count', 'full_name', 'table_id', 'uri', 'version', 'yen']\nbookshop.sales.orders 版 1 12900 円",
   "章末演習": "7 12900",
